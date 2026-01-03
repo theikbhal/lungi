@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lungi Relief Project</title>
+
+<style>
+:root{
+  --bg:#0f1115;
+  --card:#1b1f2a;
+  --accent:#00ffd5;
+  --accent2:#ffcc70;
+  --text:#eaeaea;
+  --muted:#9aa0b3;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family: 'Courier New', monospace;}
+
+body{
+  background: radial-gradient(circle at top, #1a1f2e, #0f1115 70%);
+  color:var(--text);
+  min-height:100vh;
+}
+
+header{
+  padding:18px;
+  text-align:center;
+  animation: fadeDown .8s ease;
+}
+
+header h1{
+  font-size:22px;
+  letter-spacing:1px;
+  color:var(--accent);
+  text-shadow:0 0 8px rgba(0,255,213,.4);
+}
+
+header p{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:6px;
+}
+
+.container{
+  padding:14px;
+  display:grid;
+  gap:14px;
+}
+
+.card{
+  background: linear-gradient(145deg, #1e2333, #161a25);
+  border-radius:14px;
+  padding:16px;
+  box-shadow:0 8px 25px rgba(0,0,0,.4);
+  animation: pop .6s ease forwards;
+  opacity:0;
+}
+
+.card:nth-child(1){animation-delay:.1s}
+.card:nth-child(2){animation-delay:.2s}
+.card:nth-child(3){animation-delay:.3s}
+.card:nth-child(4){animation-delay:.4s}
+
+h2{
+  font-size:15px;
+  color:var(--accent2);
+  margin-bottom:8px;
+}
+
+ul{
+  font-size:13px;
+  line-height:1.6;
+  color:#ddd;
+}
+
+li{margin-left:14px}
+
+.stat{
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+  margin-top:6px;
+}
+
+.badge{
+  background:#0a2b26;
+  color:var(--accent);
+  padding:4px 8px;
+  border-radius:8px;
+  font-size:11px;
+  box-shadow:0 0 10px rgba(0,255,213,.25);
+}
+
+.footer{
+  text-align:center;
+  font-size:11px;
+  color:#777;
+  padding:16px 0 22px;
+  animation: fadeUp .8s ease;
+}
+
+.glow-line{
+  height:1px;
+  background:linear-gradient(90deg, transparent, var(--accent), transparent);
+  margin:10px 0;
+  opacity:.6;
+}
+
+/* Animations */
+@keyframes pop{
+  from{transform:scale(.96);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+@keyframes fadeDown{
+  from{opacity:0;transform:translateY(-10px)}
+  to{opacity:1;transform:none}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:none}
+}
+
+/* 80s subtle flicker */
+body:after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.02),
+    rgba(255,255,255,0.02) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events:none;
+  opacity:.2;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🧵 LUNGI RELIEF</h1>
+  <p>Simple clothes • Dignity • Low cost</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>🎯 Purpose</h2>
+    <ul>
+      <li>Support homeless people</li>
+      <li>100 people target</li>
+      <li>1 new lungi per person</li>
+      <li>Cheap, light, dignified</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🎨 Design Choice</h2>
+    <ul>
+      <li>Single color only</li>
+      <li>Dark Grey / Navy</li>
+      <li>No pattern, no border</li>
+      <li>Stains don’t show</li>
+    </ul>
+    <div class="stat">
+      <span>Look</span>
+      <span class="badge">Clean & Respectful</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⚡ Speed System</h2>
+    <ul>
+      <li>Same cloth, same cut</li>
+      <li>Easy learning (1–2 days)</li>
+      <li>Fast weaving & stitching</li>
+      <li>Weekly batch production</li>
+    </ul>
+    <div class="stat">
+      <span>Target</span>
+      <span class="badge">100 / week</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>💰 Cost Logic</h2>
+    <ul>
+      <li>Manufacture cost ₹45–55</li>
+      <li>Bulk dye, bulk cut</li>
+      <li>No branding, no waste</li>
+      <li>Donation focused</li>
+    </ul>
+    <div class="glow-line"></div>
+    <div class="stat">
+      <span>Annual Plan</span>
+      <span class="badge">5,000 lungis</span>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Built with niyyah • Simple • Sustainable
+</div>
+
+<script>
+// tiny pulse for badges
+setInterval(()=>{
+  document.querySelectorAll('.badge').forEach(b=>{
+    b.style.boxShadow = `0 0 ${6+Math.random()*8}px rgba(0,255,213,.6)`
+  })
+},1200);
+</script>
+
+</body>
+</html>
